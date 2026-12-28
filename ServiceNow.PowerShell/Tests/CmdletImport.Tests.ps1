@@ -1,6 +1,6 @@
 Describe 'ServiceNow.PowerShell cmdlets' {
     BeforeAll {
-        $modulePath = Join-Path $PSScriptRoot '..' 'bin' 'Release' 'net8.0' 'ServiceNow.PowerShell.dll'
+        $modulePath = Join-Path $PSScriptRoot '..' 'bin' 'Release' 'net10.0' 'ServiceNow.PowerShell.dll'
         if (-not (Test-Path $modulePath)) {
             $modulePath = Join-Path $PSScriptRoot '..' 'bin' 'Release' 'net472' 'ServiceNow.PowerShell.dll'
         }

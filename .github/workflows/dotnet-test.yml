@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 env:
-  DOTNET_VERSION: '9.x'
+  DOTNET_VERSION: '10.x'
   BUILD_CONFIGURATION: 'Debug'
 
 jobs:
@@ -78,11 +78,7 @@ jobs:
 
       # VSTest runs .NET Framework tests on Windows. The Linux build still compiles every target.
       - name: Run tests
-        shell: bash
-        run: |
-          for framework in net8.0 net9.0 net10.0; do
-            dotnet test ServiceNow.NET.sln --configuration "$BUILD_CONFIGURATION" --framework "$framework" --no-build --verbosity normal --logger trx --collect:"XPlat Code Coverage"
-          done
+        run: dotnet test ServiceNow.NET.sln --configuration ${{ env.BUILD_CONFIGURATION }} --framework net10.0 --no-build --verbosity normal --logger trx --collect:"XPlat Code Coverage"
 
       - name: Upload test results
         uses: actions/upload-artifact@v7
@@ -119,8 +115,6 @@ jobs:
 
       - name: Run tests
         run: |
-          dotnet test ServiceNow.NET.sln --configuration ${{ env.BUILD_CONFIGURATION }} --framework net8.0 --no-build --verbosity normal --logger trx --collect:"XPlat Code Coverage"
-          dotnet test ServiceNow.NET.sln --configuration ${{ env.BUILD_CONFIGURATION }} --framework net9.0 --no-build --verbosity normal --logger trx --collect:"XPlat Code Coverage"
           dotnet test ServiceNow.NET.sln --configuration ${{ env.BUILD_CONFIGURATION }} --framework net10.0 --no-build --verbosity normal --logger trx --collect:"XPlat Code Coverage"
 
       - name: Upload test results

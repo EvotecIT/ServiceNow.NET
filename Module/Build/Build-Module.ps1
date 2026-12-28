@@ -27,7 +27,7 @@ Build-Module -ModuleName 'ServiceNow.PowerShell' {
         NETProjectName                = 'ServiceNow.PowerShell'
         NETBinaryModule               = 'ServiceNow.PowerShell.dll'
         NETConfiguration              = 'Release'
-        NETFramework                  = 'net472', 'net8.0'
+        NETFramework                  = 'net472', 'net10.0'
         NETSearchClass                = 'ServiceNow.PowerShell.GetServiceNowRecord'
         RefreshPSD1Only               = $false
         NETBinaryModuleDocumentation  = $true
