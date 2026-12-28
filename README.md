@@ -14,8 +14,7 @@
 ## Supported Frameworks
 
 This repository targets the following frameworks:
-- .NET 8.0
-- .NET 9.0 (preview)
+- .NET 10.0
 - .NET Framework 4.7.2
 - .NET Standard 2.0 (library only)
 
@@ -88,7 +87,7 @@ PowerShell cmdlets are located in the `ServiceNow.PowerShell` project. After bui
 
 ```powershell
 # Import the module (path to DLL output from build)
-Import-Module ./ServiceNow.PowerShell/bin/Debug/net8.0/ServiceNow.PowerShell.dll
+Import-Module ./ServiceNow.PowerShell/bin/Debug/net10.0/ServiceNow.PowerShell.dll
 
 # Retrieve a record
 Get-ServiceNowRecord -BaseUrl https://instance.service-now.com -Username admin -Password password -Table incident -SysId abc123
